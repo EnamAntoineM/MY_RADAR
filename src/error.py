@@ -28,7 +28,7 @@ def error(code):
     elif code == 1:
         print("my_radar: Unrecognized flag, try again!")
     elif code == 84:
-        print("my_radar: Invalid configuration file, try again!")
+        pass
     elif code == 80:
         print("my_radar: Too many arguments, try again!")
     print(help_message)
