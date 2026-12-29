@@ -1,7 +1,6 @@
 # This file is destined to check the input received from the terminal
 # It then passes control to another function if everything is right to check the configuration
 from src.error import error
-from src.config_parsing.parser import parser
 
 
 def args_check(argc, argv):
@@ -16,6 +15,4 @@ def args_check(argc, argv):
             else:
                 error(0)
         else:
-            parser(
-                argv[0]
-            )  # Correct argument passing, we hand over control to the configuration file parser
+            return  # Correct argument passing, we hand over control to the configuration file parser

@@ -4,7 +4,7 @@
 from src.error import error
 
 
-def line_splitter(conflines, is_planes=True):
+def line_splitter(conflines):
     # Here we're going to split the lines into individual elements according to the pattern ' ' or '\t'
     # So we will obtain a list of list of elements for each lines
     # The next step will be to cast every element to an integer
@@ -26,6 +26,7 @@ def line_splitter(conflines, is_planes=True):
                 element += line[i]
         line_split.append(float(element))
         final_split.append(line_split)
+    return final_split
 
 
 def line_checker(conflines):
@@ -106,7 +107,7 @@ def line_checker(conflines):
     return planes, towers
 
 
-def parser(filepath):
+def config_parser(filepath):
     try:
         with open(filepath, "r", encoding="utf-8") as conf:
             print("my_radar: Configuration file opened successfully!")
@@ -117,18 +118,23 @@ def parser(filepath):
                     break
                 conflines.append(line)
             print("my_radar: Configuration lines retrieved successfully!")
+
             print("my_radar: Checking validity of configuration lines...")
-            planes, towers = line_checker(conflines)
+            str_planes, str_towers = line_checker(conflines)
+            print("my_radar: Configuration lines valid!")
+
             print(
                 "my_radar: Splitting the lines into array of individual components..."
             )
             print("my_radar: Plane lines splitting...")
-            line_splitter(planes)
+            final_plane_conflines = line_splitter(str_planes)
             print("my_radar: Plane lines splitting successful!")
 
             print("my_radar: Tower lines splitting...")
-            line_splitter(towers, is_planes=False)
+            final_tower_conflines = line_splitter(str_towers)
             print("my_radar: Tower lines splitting successful!")
+
+            return final_plane_conflines, final_tower_conflines
 
     except FileNotFoundError:
         print("my_radar: Configuration file not found, try again!")
