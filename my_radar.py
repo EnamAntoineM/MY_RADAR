@@ -67,6 +67,9 @@ class MyRadarView(View):
                     print("my_radar: Plane has landed!")
                     self.plane_class_list.remove(plane)
                     self.sprites.remove(plane.sprite)
+                    # We are keeping track of the planes that have landed
+                    # That way when the number of planes that have landed is
+                    # equal to the total number of planes, we can stop the simulation
                     self.simulation_done.append(plane_has_landed)
                     continue
                 updated_hitbox = plane.move(
@@ -78,6 +81,7 @@ class MyRadarView(View):
                 ) if plane.sprite not in self.sprites else 0 == 0
                 self.hitbox_list.append(updated_hitbox)
                 print("my_radar: Hitbox appended to hitbox list successfully!")
+        # If all the planes have landed --- we exit the simulation
         if len(plane_conflines) == len(self.simulation_done):
             EndSimulation()
         print(self.simulation_done)

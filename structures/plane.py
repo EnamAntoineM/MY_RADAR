@@ -66,10 +66,16 @@ class Plane:
             print("my_radar: Plane hitbox created successfully!")
             return hitbox
 
+    # A helper function to determine whether the plane has landed
+    # It doesn't do compare against 0 since we are dealing with floating point
+    # So we are using a confidence interval of 5
     def has_landed(self):
         cp = array([self.cpx, self.cpy])
         return norm(cp - self.dest) <= 5
 
+    # This is also a helper function to determine whether the plane should
+    # appear on the canvas. Again uses a confidence interval but this time of 0.1
+    # due to floating point arithmetic
     def is_flying(self, delta_time):
         print(self.ttl)
         if self.ttl <= 0.1:
