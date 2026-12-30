@@ -48,8 +48,8 @@ def setup_towers(tower_conflines):
         safe_zone = SafeZone(
             center_x=pos_x,
             center_y=pos_y,
-            width=radius,
-            height=radius,
+            width=radius * 2,
+            height=radius * 2,
             border_width=float(SAFE_ZONE_BORDER_WIDTH),
             color=Color(0, 0, 255),
         )

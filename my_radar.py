@@ -1,14 +1,20 @@
 import sys
 from arcade.shape_list import ShapeElementList as ShapeList
 from arcade import SpriteList, Sprite, load_texture
+from arcade.shape_list import create_rectangle_outline as Hitbox
 from arcade import View, Window
+from arcade.types import Color
 from arcade import run as StartSimulation
 from src.constants import (
     SCREEN_WIDTH,
     SCREEN_HEIGHT,
     SCREEN_TITLE,
     BG_IMG_PATH,
+    HITBOX_HEIGHT,
+    HITBOX_WIDTH,
+    HITBOX_BORDER_WIDTH,
 )
+from numpy import array, fabs
 from src.config_parsing.args_check import args_check
 from src.config_parsing.parser import config_parser
 from src.setup.setup_planes import setup_planes
@@ -38,7 +44,7 @@ class MyRadarView(View):
         )
 
         self.plane_sprite_list, self.hitbox_list, self.plane_class_list = setup_planes(
-            plane_conflines
+            plane_conflines, tower_conflines
         )
 
         self.tower_sprite_list, self.safe_zone_list, self.tower_class_list = (
@@ -48,6 +54,27 @@ class MyRadarView(View):
         self.sprites.append(self.bg_sprite)
         self.sprites.extend(self.plane_sprite_list)
         self.sprites.extend(self.tower_sprite_list)
+
+    def on_update(self, delta_time):
+        # Here we are doing to put all the game logic --- this function automatically runs before the on_draw function that refreshes the canvas
+        # We first clear the shapelist of hitbox since they have to be created every frame to update
+        self.hitbox_list.clear()
+        towers_coordinates = array([tower[:2] for tower in self.tower_conflines])
+        towers_radius = array([tower[2] for tower in self.tower_conflines])
+        for plane in self.plane_class_list:
+            if plane.has_landed():
+                print("my_radar: Plane has landed!")
+                self.plane_class_list.remove(plane)
+                self.sprites.remove(plane.sprite)
+                continue
+            updated_hitbox = plane.move(
+                delta_time,
+                towers_coordinates,
+                towers_radius
+            )  # Again, let's append our hitbox to the hitbox list
+            print("my_radar: Appending hitbox to hitbox list...")
+            self.hitbox_list.append(updated_hitbox)
+            print("my_radar: Hitbox appended to hitbox list successfully!")
 
     def on_draw(self):
         # Clear the screen
@@ -62,7 +89,7 @@ class MyRadarView(View):
 # In python arcade, the origin of the screen is at the bottom left
 def main(plane_conflines, tower_conflines) -> None:
     # Create the simulation window
-    window = Window(SCREEN_WIDTH, SCREEN_HEIGHT, SCREEN_TITLE, resizable=False)
+    window = Window(SCREEN_WIDTH, SCREEN_HEIGHT, SCREEN_TITLE, resizable=True)
 
     # Create and setup the simulation view
     my_radar = MyRadarView(

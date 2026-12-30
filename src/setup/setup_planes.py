@@ -13,7 +13,7 @@ from structures.plane import Plane
 from arcade.shape_list import ShapeElementList as HitboxList
 
 
-def setup_planes(plane_conflines):
+def setup_planes(plane_conflines, tower_conflines):
     print("my_radar: Setting up plane structs...")
 
     # First thing we'd want to do is to create the plane texture --- we only need one since all the planes look the same
@@ -46,7 +46,8 @@ def setup_planes(plane_conflines):
         displacement_vec = destination - current_pos
         rotation_angle_rad = atan2(displacement_vec[1], displacement_vec[0])
         # The sprite method takes degrees so we convert the angle to degree
-        rotation_angle = (rotation_angle_rad * 180) / pi
+        # you have to negate the angle since python arcade treats angle as clockwise whereas atan2 treats them counterclockwise
+        rotation_angle = -(rotation_angle_rad * 180) / pi
         print("my_radar: Plane rotation angle calculated successfully!")
 
         # We will also need a unit vector to control the movement of the plane
@@ -88,7 +89,6 @@ def setup_planes(plane_conflines):
         print("my_radar: Initializing plane class...")
         plane = Plane(
             sprite=plane_sprite,
-            hitbox=hitbox,
             current_pos=current_pos,
             destination=destination,
             speed=speed,
