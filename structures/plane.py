@@ -9,6 +9,7 @@ from arcade.types import Color
 from numpy.linalg import norm
 from numpy import array
 
+
 class Plane:
     def __init__(self, sprite, current_pos, destination, speed, ttl, unitvec):
         # Tells us about the position of the plane on the canvas --- is the initial position at initialization
@@ -40,29 +41,40 @@ class Plane:
         moveby = delta_time * self.speed
         moveby_vector = moveby * self.unitvec
 
-        self.cpx += moveby_vector[0]
-        self.cpy += moveby_vector[1]
-        cp = array([self.cpx, self.cpy])
-        self.sprite.center_x = self.cpx
-        self.sprite.center_y = self.cpy
+        if self.is_flying(delta_time):
+            self.ttl = 0
+            self.cpx += moveby_vector[0]
+            self.cpy += moveby_vector[1]
+            cp = array([self.cpx, self.cpy])
+            self.sprite.center_x = self.cpx
+            self.sprite.center_y = self.cpy
 
-        # We need to create the rectangle representing the hitbox around the planes
-        print("my_radar: Creating plane hitbox...")
-        displacement_to_every_tower = towers_coordinates - cp
-        distance_to_every_tower = norm(displacement_to_every_tower, axis=1)
-        immunity_array = distance_to_every_tower <= (towers_radius + 10*2**0.5)
-        indestructible = immunity_array.sum() != 0
-        hitbox = Hitbox(
-            center_x=self.cpx,
-            center_y=self.cpy,
-            width=HITBOX_WIDTH,
-            height=HITBOX_HEIGHT,
-            color=Color(0, 255, 0) if indestructible else Color(255, 0, 0),
-            border_width=HITBOX_BORDER_WIDTH,
-        )
-        print("my_radar: Plane hitbox created successfully!")
-        return hitbox
+            # We need to create the rectangle representing the hitbox around the planes
+            print("my_radar: Creating plane hitbox...")
+            displacement_to_every_tower = towers_coordinates - cp
+            distance_to_every_tower = norm(displacement_to_every_tower, axis=1)
+            immunity_array = distance_to_every_tower <= (towers_radius + 10 * 2**0.5)
+            indestructible = immunity_array.sum() != 0
+            hitbox = Hitbox(
+                center_x=self.cpx,
+                center_y=self.cpy,
+                width=HITBOX_WIDTH,
+                height=HITBOX_HEIGHT,
+                color=Color(0, 255, 0) if indestructible else Color(255, 0, 0),
+                border_width=HITBOX_BORDER_WIDTH,
+            )
+            print("my_radar: Plane hitbox created successfully!")
+            return hitbox
 
     def has_landed(self):
         cp = array([self.cpx, self.cpy])
-        return norm(cp-self.dest) <= 5
+        return norm(cp - self.dest) <= 5
+
+    def is_flying(self, delta_time):
+        print(self.ttl)
+        if self.ttl <= 0.1:
+            self.ttl = 0
+            return True
+        else:
+            self.ttl -= delta_time
+            return False

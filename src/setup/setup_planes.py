@@ -64,26 +64,27 @@ def setup_planes(plane_conflines, tower_conflines):
             angle=rotation_angle,
         )
         print("my_radar: Plane sprite created successfully!")
-        # Let's now add the sprite created to our plane sprite list
-        print("my_radar: Appending plane sprite to plane sprite list...")
-        plane_sprite_list.append(plane_sprite)
-        print("my_radar: Plane sprite appended to plane sprite list successfully!")
+        if line[-1] == 0:
+            # Let's now add the sprite created to our plane sprite list but only if the plane is ready to leave
+            print("my_radar: Appending plane sprite to plane sprite list...")
+            plane_sprite_list.append(plane_sprite) if line[-1] == 0 else 0 == 0
+            print("my_radar: Plane sprite appended to plane sprite list successfully!")
 
-        # We need to create the rectangle representing the hitbox around the planes
-        print("my_radar: Creating plane hitbox...")
-        hitbox = Hitbox(
-            center_x=current_pos[0],
-            center_y=current_pos[1],
-            width=HITBOX_WIDTH,
-            height=HITBOX_HEIGHT,
-            color=Color(0, 255, 0),
-            border_width=HITBOX_BORDER_WIDTH,
-        )
-        print("my_radar: Plane hitbox created successfully!")
-        # Again, let's append our hitbox to the hitbox list
-        print("my_radar: Appending hitbox to hitbox list...")
-        hitbox_list.append(hitbox)
-        print("my_radar: Hitbox appended to hitbox list successfully!")
+            # We need to create the rectangle representing the hitbox around the planes
+            print("my_radar: Creating plane hitbox...")
+            hitbox = Hitbox(
+                center_x=current_pos[0],
+                center_y=current_pos[1],
+                width=HITBOX_WIDTH,
+                height=HITBOX_HEIGHT,
+                color=Color(0, 255, 0),
+                border_width=HITBOX_BORDER_WIDTH,
+            )
+            print("my_radar: Plane hitbox created successfully!")
+            # Again, let's append our hitbox to the hitbox list
+            print("my_radar: Appending hitbox to hitbox list...")
+            hitbox_list.append(hitbox)
+            print("my_radar: Hitbox appended to hitbox list successfully!")
 
         # It is time to initialize our list of plane classes
         print("my_radar: Initializing plane class...")
